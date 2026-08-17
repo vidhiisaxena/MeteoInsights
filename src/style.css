@@ -53,13 +53,13 @@ video {
   font-size: 28px;
 }
 #days {
-  text-align: center;
+  text-align: left;
   list-style: none;
   padding-top: 5px;
 }
 
 .place {
-  text-align: left;
+  text-align: center;
   padding-left: 40px;
   padding-top: 5px;
   position: relative;
@@ -194,7 +194,7 @@ li {
 
 
 .Forecast-tab {
-  align-items: center;
+  align-items: right;
   padding-right: 30px;
 }
 [id^="day"]-icon,
@@ -245,8 +245,8 @@ footer{
 }
 @media (min-width: 1145px) and (max-width: 1390px) {
   .main {
-    margin: 20px auto;
-    padding: 20px;
+    margin: 50px auto;
+    padding: 100px;
   }
   .search-form form{
     width: 40% !important;

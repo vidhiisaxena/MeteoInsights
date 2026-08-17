@@ -1,80 +1,80 @@
-function displayTemperature(response) {
-  let tempElement = document.querySelector(".current-temperature");
-  let temp = Math.round(response.data.main.temp - 273);
-  tempElement.innerHTML = temp;
-  let countryelement = document.querySelector(".country");
-  let country = response.data.sys.country;
-  countryelement.innerHTML = `,${country}`;
-  let wind = document.querySelector(".wind");
-  let w = response.data.wind.speed;
-  wind.innerHTML = w;
-  let humidity = document.querySelector(".Humidity");
-  let h = response.data.main.humidity;
-  humidity.innerHTML = h;
-  let max = document.querySelector(".max");
-  let ma = Math.round(response.data.main.temp_max - 273);
-  max.innerHTML = ma;
-  let min = document.querySelector(".Min");
-  let Min = Math.round(response.data.main.feels_like - 276);
-  min.innerHTML = Min;
-  let conditions = document.querySelector(".cond");
-  let conds = response.data.weather[0].main;
-  let video=document.querySelector("#myVideo");
-  conditions.innerHTML = conds;
-  let icon = document.querySelector(".current-temp-icon");
-  let icons = response.data.weather[0].icon;
-  icon.innerHTML = `<img src= https://openweathermap.org/img/wn/${icons}@2x.png width="94px" height="94px">`;
-}
+// function displayTemperature(response) {
+//   let tempElement = document.querySelector(".current-temperature");
+//   let temp = Math.round(response.data.main.temp - 273);
+//   tempElement.innerHTML = temp;
+//   let countryelement = document.querySelector(".country");
+//   let country = response.data.sys.country;
+//   countryelement.innerHTML = `,${country}`;
+//   let wind = document.querySelector(".wind");
+//   let w = response.data.wind.speed;
+//   wind.innerHTML = w;
+//   let humidity = document.querySelector(".Humidity");
+//   let h = response.data.main.humidity;
+//   humidity.innerHTML = h;
+//   let max = document.querySelector(".max");
+//   let ma = Math.round(response.data.main.temp_max - 273);
+//   max.innerHTML = ma;
+//   let min = document.querySelector(".Min");
+//   let Min = Math.round(response.data.main.feels_like - 276);
+//   min.innerHTML = Min;
+//   let conditions = document.querySelector(".cond");
+//   let conds = response.data.weather[0].main;
+//   let video=document.querySelector("#myVideo");
+//   conditions.innerHTML = conds;
+//   let icon = document.querySelector(".current-temp-icon");
+//   let icons = response.data.weather[0].icon;
+//   icon.innerHTML = `<img src= https://openweathermap.org/img/wn/${icons}@2x.png width="94px" height="94px">`;
+// }
 
-function search(event) {
-  event.preventDefault();
-  let searchInputElement = document.querySelector("#input-search").value;
-  let cityElement = document.querySelector(".city");
-  cityElement.innerHTML = searchInputElement;
-  let city = searchInputElement;
-  const apiKey = "db277136335444212ef0b75ca3b4f25f";
-  const api = `https://api.openweathermap.org/data/2.5/weather?q=${city}&APPID=${apiKey}`;
-  axios.get(api).then(displayTemperature);
-  axios.get(api).then(forecast);
-  const videoElement = document.querySelector("#background-video");
-  axios.get(api).then((response) => {const weather = response.data.weather[0].main.toLowerCase();
-    let videoSrc;
-    let condi=response.data.weather[0].description;
-       switch (weather) {
-         case "clear":
-           videoSrc = "src/images/clear.mp4";
-           break;
-         case "haze":
-           videoSrc = "src/images/Haze.mp4";
-           break;
-         case "clouds":
-          if (condi=== "overcast clouds"){
-            videoSrc="src/images/overcast.mp4";}
-          else if (condi=== "broken clouds"){
-            videoSrc="src/images/broken.mp4";
-          }else{
-           videoSrc = "src/images/clouds.mp4";}
-           break;
-         case "rain":
-           videoSrc = "src/images/Rain.mp4";
-           break;
-         case "snow":
-           videoSrc = "src/images/thunder.mp4";
-           break;
-         case "thunderstorm":
-           videoSrc = "src/images/snow.mp4";
-           break;
-         default:
-           videoSrc = "src/images/default.mp4";
-           break;
-       }
-        videoElement.src = videoSrc;
-      })
-      .catch((error) => {
-        console.error("Error fetching the weather data", error);
-        videoElement.src = "videos/default.mp4";
-      });
-}
+// function search(event) {
+//   event.preventDefault();
+//   let searchInputElement = document.querySelector("#input-search").value;
+//   let cityElement = document.querySelector(".city");
+//   cityElement.innerHTML = searchInputElement;
+//   let city = searchInputElement;
+//   const apiKey = "db277136335444212ef0b75ca3b4f25f";
+//   const api = `https://api.openweathermap.org/data/2.5/weather?q=${city}&APPID=${apiKey}`;
+//   axios.get(api).then(displayTemperature);
+//   axios.get(api).then(forecast);
+//   const videoElement = document.querySelector("#background-video");
+//   axios.get(api).then((response) => {const weather = response.data.weather[0].main.toLowerCase();
+//     let videoSrc;
+//     let condi=response.data.weather[0].description;
+//        switch (weather) {
+//          case "clear":
+//            videoSrc = "src/images/clear.mp4";
+//            break;
+//          case "haze":
+//            videoSrc = "src/images/Haze.mp4";
+//            break;
+//          case "clouds":
+//           if (condi=== "overcast clouds"){
+//             videoSrc="src/images/overcast.mp4";}
+//           else if (condi=== "broken clouds"){
+//             videoSrc="src/images/broken.mp4";
+//           }else{
+//            videoSrc = "src/images/clouds.mp4";}
+//            break;
+//          case "rain":
+//            videoSrc = "src/images/Rain.mp4";
+//            break;
+//          case "snow":
+//            videoSrc = "src/images/thunder.mp4";
+//            break;
+//          case "thunderstorm":
+//            videoSrc = "src/images/snow.mp4";
+//            break;
+//          default:
+//            videoSrc = "src/images/default.mp4";
+//            break;
+//        }
+//         videoElement.src = videoSrc;
+//       })
+//       .catch((error) => {
+//         console.error("Error fetching the weather data", error);
+//         videoElement.src = "videos/default.mp4";
+//       });
+// }
 let long;
 let lat;
 function forecast(response) {
