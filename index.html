@@ -30,6 +30,11 @@
     </video>
     <div class="main">
       <header>
+        <div id="error-toast" class="error-toast hidden" role="alert">
+          <span class="error-icon">⚠️</span>
+          <span id="error-text" class="error-text">City not found. Please try again.</span>
+          <button type="button" id="close-toast" class="close-toast" aria-label="Close error message">&times;</button>
+        </div>
             <div class="search-form">
               <form id="search">
                 <input
